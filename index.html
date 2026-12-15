@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101713">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AR/HQ">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Adventure Race HQ</title>
+<style>
+:root{--bg:#07140f;--panel:rgba(20,42,32,.88);--panel2:#1b3428;--line:rgba(173,211,187,.22);--text:#f4f7f2;--muted:#b4c3bb;--lime:#c6f34e;--orange:#ff8c32;--red:#ff7777}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1d382a 0%,#0b1b13 43%,#06110c 100%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom));min-height:100vh}
+.hero{position:relative;min-height:280px;padding:calc(22px + env(safe-area-inset-top)) 22px 24px;overflow:hidden;border:0;background:
+ linear-gradient(180deg,rgba(5,18,12,.10) 0%,rgba(5,18,12,.22) 35%,#08170f 100%),
+ radial-gradient(ellipse at 78% 26%,rgba(255,174,93,.45),transparent 24%),
+ linear-gradient(155deg,transparent 38%,#263d30 38.5%,#172e22 58%,transparent 58.5%),
+ linear-gradient(25deg,transparent 34%,#304638 34.5%,#142a1e 64%,transparent 64.5%),
+ linear-gradient(160deg,#314538 0%,#172d22 48%,#0b1c13 100%)}
+.hero:before,.hero:after{content:"";position:absolute;left:-8%;right:-8%;height:125px;bottom:0;pointer-events:none}
+.hero:before{background:linear-gradient(145deg,transparent 18%,#183326 18.5% 46%,transparent 46.5%),linear-gradient(25deg,transparent 23%,#203c2c 23.5% 58%,transparent 58.5%);opacity:.9}
+.hero:after{height:75px;background:linear-gradient(180deg,transparent,#08170f);bottom:0}
+.hero-top,.hero-copy{position:relative;z-index:1}
+.hero-top{display:flex;align-items:center;justify-content:space-between}
+.brandmark{display:flex;flex-direction:column;gap:0;font-size:23px;font-weight:900;letter-spacing:-1px;line-height:1}
+.brandmark i{font-style:normal;color:var(--lime)}
+.mountain-mark{font-size:37px;line-height:.8;margin-left:10px;color:#fff}
+.settings-mark{font-size:27px;color:#fff}
+.hero-copy{margin-top:48px}
+.title{font-size:clamp(27px,7vw,37px);font-weight:850;letter-spacing:-1.2px;margin:0 0 5px}
+.sub{color:#d0d9d3;font-size:16px;font-style:italic}
+.hero-rule{height:5px;width:76px;background:var(--orange);border-radius:8px;margin-top:22px}
+main{padding:18px 17px 22px;max-width:760px;margin:auto}
+.tab{display:none}.tab.active{display:block}
+h2{font-size:25px;letter-spacing:-.5px;margin:4px 0 16px}h3{font-size:17px;margin:0 0 12px;letter-spacing:-.2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:13px;box-shadow:0 8px 24px rgba(0,0,0,.12);backdrop-filter:blur(12px)}
+.metric-card{min-height:112px;position:relative;padding:17px 14px 14px 62px}
+.metric-icon{position:absolute;left:18px;top:23px;color:var(--lime);font-size:30px;line-height:1}
+.metric{font-size:30px;font-weight:850;margin:4px 0 0;letter-spacing:-.7px}
+.label,.muted{font-size:12px;color:var(--muted)}
+.accent{color:var(--lime)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar{height:9px;background:#3a5147;border-radius:20px;overflow:hidden;margin:14px 0 19px}.bar>i{display:block;height:100%;background:var(--lime);width:0;border-radius:20px}
+button,.btn{border:0;border-radius:14px;background:var(--lime);color:#12200f;font-weight:850;padding:14px 16px;font-size:15px;cursor:pointer}
+#home .card>button{width:100%;min-height:54px;font-size:17px}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:#482727;color:#ffd6d6}.small{padding:7px 10px;font-size:12px}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0d1b13;color:var(--text);font:inherit;margin:5px 0 12px}
+label{font-size:12px;color:var(--muted);display:block}textarea{min-height:75px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.listitem{padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}
+.pill{font-size:11px;padding:6px 9px;border-radius:20px;background:var(--panel2);color:var(--lime);letter-spacing:.4px}
+#nextrace,#recent{font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;padding:10px 5px calc(10px + env(safe-area-inset-bottom));background:rgba(7,22,14,.94);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:5}
+nav button{background:transparent;color:var(--muted);padding:7px 5px 6px;font-size:11px;min-width:55px;border-radius:0;font-weight:650}
+nav button.active{color:var(--lime)}nav span{display:block;font-size:22px;margin-bottom:4px;line-height:1.1}
+nav button.active:after{content:"";display:block;width:42px;height:3px;border-radius:4px;background:var(--lime);margin:7px auto 0}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.day{background:var(--panel);border-radius:8px;padding:9px 2px;min-height:43px;font-size:12px}.day.today{outline:1px solid var(--lime)}.day.event:after{content:"•";display:block;color:var(--orange);font-size:17px;line-height:8px}
+.weekahead .plan-details{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.weekahead summary{color:var(--lime);font-weight:800;cursor:pointer;padding:5px 0}.plan-form{padding-top:12px}.plan-item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.plan-item.done .plan-name{text-decoration:line-through;color:var(--muted)}.plan-meta{font-size:12px;color:var(--muted);margin-top:4px}.plan-actions{display:flex;gap:6px;align-items:center}.plan-check{width:34px;height:34px;padding:0;border-radius:50%;font-size:17px}.plan-delete{padding:7px 9px;font-size:11px}
+canvas{width:100%;height:150px}.empty{color:var(--muted);font-size:13px;padding:12px 0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.hero{border-radius:0 0 26px 26px}.hero-copy{max-width:720px;margin:60px auto 0}}
+@media(max-width:360px){.metric-card{padding-left:53px}.metric-icon{left:14px;font-size:25px}.metric{font-size:26px}.label{font-size:10px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="hero-top"><div class="brandmark"><span class="mountain-mark">⌃</span><span>AR <i>/</i> HQ</span></div><span class="settings-mark">⚙</span></div>
+ <div class="hero-copy"><div class="title">Adventure Race HQ</div><div class="sub">Train with purpose. Get out there.</div><div class="hero-rule"></div></div>
+</header>
+<main>
+<section id="home" class="tab active">
+ <div class="row"><h2>Training dashboard</h2><span class="pill" id="weeklabel">THIS WEEK</span></div>
+ <div class="grid">
+  <div class="card metric-card"><div class="metric-icon">◷</div><div class="label">TRAINING TIME</div><div class="metric" id="hours">0h</div></div>
+  <div class="card metric-card"><div class="metric-icon">⌖</div><div class="label">DISTANCE</div><div class="metric" id="distance">0 km</div></div>
+  <div class="card metric-card"><div class="metric-icon">▦</div><div class="label">SESSIONS</div><div class="metric" id="sessions">0</div></div>
+  <div class="card metric-card"><div class="metric-icon">⌁</div><div class="label">ELEVATION</div><div class="metric" id="elevation">0 m</div></div>
+ </div>
+ <div class="card"><div class="row"><h3>Weekly session target</h3><b id="targettext" class="accent">0 / 4</b></div><div class="bar"><i id="targetbar"></i></div><button onclick="showTab('training')">＋ Log a session</button></div>
+ <div class="card weekahead"><div class="row"><h3>Week ahead</h3><span class="pill" id="planweeklabel">NEXT 7 DAYS</span></div><p class="muted">Plan your sessions for the week and tick them off as you go.</p><div id="weekplan" class="empty">No training planned yet. Add your first session below.</div><details class="plan-details"><summary>＋ Add a training session</summary><form id="planForm" class="plan-form"><label>Training day</label><input type="date" id="pDate" required><div class="formgrid"><div><label>Discipline</label><select id="pType"><option>Trail running</option><option>Running</option><option>Mountain biking</option><option>Cycling</option><option>Swimming</option><option>Kayaking</option><option>Hiking</option><option>Strength</option><option>Navigation</option><option>Multisport</option><option>Rest / recovery</option><option>Other</option></select></div><div><label>Planned duration (min)</label><input type="number" id="pDuration" min="0" placeholder="60"></div></div><label>Session focus</label><input id="pFocus" placeholder="e.g. Easy aerobic ride, hill skills"><button type="submit">Add to week</button></form></details></div>
+ <div class="card"><h3>Next race</h3><div id="nextrace" class="empty">Add your next event in Calendar.</div></div>
+ <div class="card"><h3>Recent activity</h3><div id="recent" class="empty">Your logged sessions will appear here.</div></div>
+</section>
+<section id="training" class="tab">
+ <h2>Log training</h2><div class="card">
+ <form id="activityForm">
+  <div class="formgrid"><div><label>Date</label><input type="date" id="aDate" required></div><div><label>Discipline</label><select id="aType"><option>Trail running</option><option>Running</option><option>Mountain biking</option><option>Cycling</option><option>Swimming</option><option>Kayaking</option><option>Hiking</option><option>Strength</option><option>Navigation</option><option>Multisport</option><option>Other</option></select></div></div>
+  <div class="formgrid"><div><label>Duration (minutes)</label><input type="number" id="aDuration" min="1" required placeholder="60"></div><div><label>Distance (km)</label><input type="number" id="aDistance" min="0" step=".1" placeholder="8"></div></div>
+  <div class="formgrid"><div><label>Elevation gain (m)</label><input type="number" id="aElevation" min="0" placeholder="250"></div><div><label>Effort (RPE 1–10)</label><input type="number" id="aRpe" min="1" max="10" placeholder="6"></div></div>
+  <label>Notes</label><textarea id="aNotes" placeholder="Route, conditions, how it felt..."></textarea>
+  <button type="submit">Save session</button>
+ </form></div>
+ <div class="row"><h3>Activity history</h3><span class="muted" id="activitycount">0 sessions</span></div><div class="card" id="activitylist"><div class="empty">No sessions logged yet.</div></div>
+</section>
+<section id="calendar" class="tab">
+ <h2>Race calendar</h2><div class="card"><div class="row"><button class="secondary small" onclick="changeMonth(-1)">‹</button><h3 id="monthtitle"></h3><button class="secondary small" onclick="changeMonth(1)">›</button></div><div class="calendar" id="calendargrid"></div></div>
+ <div class="card"><h3>Add an event</h3><form id="raceForm"><label>Race / event name</label><input id="rName" required placeholder="e.g. Local adventure race"><div class="formgrid"><div><label>Date</label><input id="rDate" type="date" required></div><div><label>Format</label><select id="rFormat"><option>Adventure race</option><option>Trail running</option><option>MTB</option><option>Multisport</option><option>Other</option></select></div></div><label>Location</label><input id="rLocation" placeholder="Where is it?"><label>Distance / duration</label><input id="rDistance" placeholder="e.g. 6 hours / 25 km"><button type="submit">Add to calendar</button></form></div>
+ <div class="card"><h3>Upcoming events</h3><div id="racelist" class="empty">No events added.</div></div>
+</section>
+<section id="progress" class="tab">
+ <h2>Your progress</h2><div class="grid">
+  <div class="card"><div class="label">ALL-TIME HOURS</div><div class="metric" id="allhours">0h</div></div><div class="card"><div class="label">ALL-TIME DISTANCE</div><div class="metric" id="alldistance">0 km</div></div>
+  <div class="card"><div class="label">TOTAL SESSIONS</div><div class="metric" id="allsessions">0</div></div><div class="card"><div class="label">TOTAL ELEVATION</div><div class="metric" id="allelevation">0 m</div></div>
+ </div>
+ <div class="card"><h3>Weekly training hours · last 6 weeks</h3><canvas id="chart" width="600" height="180"></canvas></div>
+ <div class="card"><h3>Training by discipline</h3><div id="disciplinebreakdown" class="empty">Log sessions to see your breakdown.</div></div>
+</section>
+<section id="more" class="tab">
+ <h2>Settings & data</h2><div class="card"><h3>Weekly session target</h3><label>Sessions per week</label><input type="number" id="targetinput" min="1" max="20" value="4"><button onclick="saveTarget()">Save target</button></div>
+ <div class="card"><h3>Your data</h3><p class="muted">Your training and event data is saved in this browser on this iPhone. It is not sent to a server. Export a backup regularly.</p><button onclick="exportData()">Export backup</button> <button class="secondary" onclick="document.getElementById('importfile').click()">Import backup</button><input id="importfile" type="file" accept="application/json" hidden><p><button class="danger" onclick="clearData()">Clear all data</button></p></div>
+ <div class="card"><h3>Install on iPhone</h3><p class="muted">Open this website in Safari, tap Share, then Add to Home Screen. Once installed, it can open like an app and work offline after the first load.</p></div>
+</section>
+</main>
+<nav>
+<button class="active" data-tab="home" onclick="showTab('home')"><span>◆</span>Home</button>
+<button data-tab="training" onclick="showTab('training')"><span>◎</span>Training</button>
+<button data-tab="calendar" onclick="showTab('calendar')"><span>▣</span>Calendar</button>
+<button data-tab="progress" onclick="showTab('progress')"><span>⌁</span>Progress</button>
+<button data-tab="more" onclick="showTab('more')"><span>☰</span>More</button>
+</nav>
+<script src="app.js"></script>
+</body></html>
