@@ -1,0 +1,18 @@
+ADVENTURE RACE HQ - PRIVATE ACCOUNT AND CLOUD SYNC
+
+This update adds the seven-day training week view. It does not yet enable account login or cloud sync.
+
+Why account sync is a separate step:
+- The current app is a static GitHub Pages site and stores data in each browser's local storage.
+- A private account needs a hosted authentication and database service, access rules, and a one-time migration of the existing browser data.
+- Do not put a database service-role/secret key in this website. Only a public client key may be used in the browser, protected by row-level security policies.
+
+Recommended next step: create a Supabase project for Adventure Race HQ. Once created, the project URL and public anon/publishable key can be used to connect the app. The database must have row-level security so each signed-in user can only read and write their own record.
+
+Before migration:
+1. In each browser that contains training data, use More > Export backup.
+2. Keep those JSON backups safe.
+3. Sign in to the new account on the browser containing the most complete data and import/migrate that backup first.
+4. Sign in on the other device and confirm it downloads the same account data.
+
+The existing local storage remains in place in this update; no existing records are deleted.
