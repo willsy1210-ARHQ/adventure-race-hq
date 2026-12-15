@@ -59,7 +59,7 @@ nav button.active{color:var(--lime)}nav span{display:block;font-size:22px;margin
 nav button.active:after{content:"";display:block;width:42px;height:3px;border-radius:4px;background:var(--lime);margin:7px auto 0}
 .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.day{background:var(--panel);border-radius:8px;padding:9px 2px;min-height:43px;font-size:12px}.day.today{outline:1px solid var(--lime)}.day.event:after{content:"•";display:block;color:var(--orange);font-size:17px;line-height:8px}
 .weekahead .plan-details{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.weekahead summary{color:var(--lime);font-weight:800;cursor:pointer;padding:5px 0}.plan-form{padding-top:12px}.plan-item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.plan-item.done .plan-name{text-decoration:line-through;color:var(--muted)}.plan-meta{font-size:12px;color:var(--muted);margin-top:4px}.plan-actions{display:flex;gap:6px;align-items:center}.plan-check{width:34px;height:34px;padding:0;border-radius:50%;font-size:17px}.plan-delete{padding:7px 9px;font-size:11px}
-canvas{width:100%;height:150px}.empty{color:var(--muted);font-size:13px;padding:12px 0}
+.program-card{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:rgba(20,42,32,.55)}.program-week{padding:10px 0;border-bottom:1px solid var(--line)}.file-help{font-size:12px;color:var(--muted);line-height:1.5}.program-actions{display:flex;gap:8px;flex-wrap:wrap}canvas{width:100%;height:150px}.empty{color:var(--muted);font-size:13px;padding:12px 0}
 @media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.hero{border-radius:0 0 26px 26px}.hero-copy{max-width:720px;margin:60px auto 0}}
 @media(max-width:360px){.metric-card{padding-left:53px}.metric-icon{left:14px;font-size:25px}.metric{font-size:26px}.label{font-size:10px}}
 </style>
@@ -94,6 +94,14 @@ canvas{width:100%;height:150px}.empty{color:var(--muted);font-size:13px;padding:
  </form></div>
  <div class="row"><h3>Activity history</h3><span class="muted" id="activitycount">0 sessions</span></div><div class="card" id="activitylist"><div class="empty">No sessions logged yet.</div></div>
 </section>
+<section id="programs" class="tab">
+ <h2>Training programs</h2>
+ <div class="card"><h3>Choose a program</h3><p class="muted">Load a ready-made plan into Week Ahead, or import your own plan.</p>
+  <div class="program-card"><div class="row"><b>Beginner Adventure Racing</b><span class="pill">8 weeks</span></div><p class="muted">Four flexible sessions per week: run/walk, cycling, strength and navigation, and hiking. Includes lighter recovery weeks.</p><label>Start date (Monday)</label><input type="date" id="programStart"><div class="program-actions"><button onclick="previewBuiltInProgram()">Preview program</button><button class="secondary" onclick="loadBuiltInProgram()">Load into Week Ahead</button></div><div id="builtInPreview" class="file-help"></div></div>
+ </div>
+ <div class="card"><h3>Import your own program</h3><p class="file-help">Upload a CSV or JSON file. Each session needs week, day, discipline/type, duration (minutes), and focus.</p><input type="file" id="programFile" accept=".csv,.json,text/csv,application/json"><div class="program-actions"><button onclick="importProgramFile()">Import program</button><button class="secondary" onclick="downloadProgramTemplate()">Download CSV template</button></div><div id="importStatus" class="file-help"></div></div>
+ <div class="card"><h3>Your saved programs</h3><div id="savedPrograms" class="empty">No imported programs yet.</div></div>
+</section>
 <section id="calendar" class="tab">
  <h2>Race calendar</h2><div class="card"><div class="row"><button class="secondary small" onclick="changeMonth(-1)">‹</button><h3 id="monthtitle"></h3><button class="secondary small" onclick="changeMonth(1)">›</button></div><div class="calendar" id="calendargrid"></div></div>
  <div class="card"><h3>Add an event</h3><form id="raceForm"><label>Race / event name</label><input id="rName" required placeholder="e.g. Local adventure race"><div class="formgrid"><div><label>Date</label><input id="rDate" type="date" required></div><div><label>Format</label><select id="rFormat"><option>Adventure race</option><option>Trail running</option><option>MTB</option><option>Multisport</option><option>Other</option></select></div></div><label>Location</label><input id="rLocation" placeholder="Where is it?"><label>Distance / duration</label><input id="rDistance" placeholder="e.g. 6 hours / 25 km"><button type="submit">Add to calendar</button></form></div>
@@ -116,6 +124,7 @@ canvas{width:100%;height:150px}.empty{color:var(--muted);font-size:13px;padding:
 <nav>
 <button class="active" data-tab="home" onclick="showTab('home')"><span>◆</span>Home</button>
 <button data-tab="training" onclick="showTab('training')"><span>◎</span>Training</button>
+<button data-tab="programs" onclick="showTab('programs')"><span>▤</span>Programs</button>
 <button data-tab="calendar" onclick="showTab('calendar')"><span>▣</span>Calendar</button>
 <button data-tab="progress" onclick="showTab('progress')"><span>⌁</span>Progress</button>
 <button data-tab="more" onclick="showTab('more')"><span>☰</span>More</button>

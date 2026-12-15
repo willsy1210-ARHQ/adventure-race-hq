@@ -1,0 +1,20 @@
+{
+  "name": "Example Adventure Race Program",
+  "description": "Example format for importing a multi-week plan.",
+  "sessions": [
+    {
+      "week": 1,
+      "day": "Monday",
+      "type": "Running",
+      "duration": 20,
+      "focus": "Easy run/walk"
+    },
+    {
+      "week": 1,
+      "day": "Wednesday",
+      "type": "Cycling",
+      "duration": 30,
+      "focus": "Easy ride"
+    }
+  ]
+}
