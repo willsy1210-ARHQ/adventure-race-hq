@@ -1,4 +1,4 @@
-const CACHE='arhq-cache-v4';
+const CACHE='arhq-cache-v5';
 const ASSETS=['./','./index.html','./app.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
@@ -12,7 +12,10 @@ self.addEventListener('fetch',event=>{
   const url=new URL(request.url);
   if(url.origin!==self.location.origin) return;
   // Always try the network first so the latest app shell and scripts are used.
-  event.respondWith(fetch(request).then(response=>{
+  // Bypass the browser's ordinary HTTP cache for the app shell and JavaScript.
+  const freshRequest = (request.mode === 'navigate' || /\/(index\.html|app\.js|sw\.js)$/.test(url.pathname))
+    ? new Request(request, {cache:'no-store'}) : request;
+  event.respondWith(fetch(freshRequest).then(response=>{
     if(response && response.ok){
       const copy=response.clone();
       caches.open(CACHE).then(cache=>cache.put(request,copy));
