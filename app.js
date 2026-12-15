@@ -52,4 +52,10 @@ $('importfile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let 
 function clearData(){if(confirm('This permanently clears all your sessions and events on this device. Export a backup first if you want to keep them.')){data={activities:[],races:[],target:4,weekPlan:[],programs:[]};save();render()}}
 render();renderCalendar();renderPrograms();
 
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>{
+  let refreshing=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!refreshing){refreshing=true;window.location.reload();}
+  });
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(registration=>registration.update()).catch(()=>{});
+});
