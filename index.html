@@ -63,9 +63,20 @@ nav button.active:after{content:"";display:block;width:42px;height:3px;border-ra
 .race-countdown{border-color:rgba(198,243,78,.35);background:linear-gradient(135deg,rgba(36,66,45,.95),rgba(20,42,32,.88))}.race-countdown .race-name{font-size:20px;font-weight:850;margin:6px 0}.race-countdown .countdown{font-size:30px;font-weight:900;color:var(--lime);letter-spacing:-1px}.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quick-actions button:last-child{grid-column:span 2}.program-session-builder{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.program-session-row{padding:8px 0;border-bottom:1px solid var(--line)}.program-card .program-meta{font-size:12px;color:var(--muted);margin:6px 0 12px}.program-card .program-actions{margin-top:12px}.schedule-session-title{font-weight:800}.schedule-session-status{font-size:11px;color:var(--lime)}.empty{color:var(--muted);font-size:13px;padding:12px 0}
 @media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}.hero{border-radius:0 0 26px 26px}.hero-copy{max-width:720px;margin:60px auto 0}}
 @media(max-width:360px){.metric-card{padding-left:53px}.metric-icon{left:14px;font-size:25px}.metric{font-size:26px}.label{font-size:10px}}
+
+#authGate{position:fixed;inset:0;z-index:1000;background:#07160e;display:flex;align-items:center;justify-content:center;padding:22px}#authGate[hidden]{display:none}#authGate .auth-card{width:min(440px,100%);background:#142a20;border:1px solid #31503c;border-radius:18px;padding:22px;box-shadow:0 20px 60px #0008}#authGate h2{margin:0 0 8px}#authGate p{color:#b8c8bc;font-size:14px;line-height:1.5}#authGate label{display:block;margin:12px 0 5px}#authGate input{width:100%;box-sizing:border-box}#authMessage{min-height:20px;color:#c6f34e;font-size:13px;margin-top:10px}#cloudStatus{font-size:11px;color:#c6f34e;margin-left:8px}
 </style>
 </head>
 <body>
+<div id="authGate">
+ <div class="auth-card">
+  <div class="brandmark"><span class="mountain-mark">⌃</span><span>AR <i>/</i> HQ</span></div>
+  <h2>Adventure Race HQ</h2><p>Sign in to access your training plan and sync it between your devices.</p>
+  <form id="cloudLoginForm"><label for="cloudEmail">Email</label><input id="cloudEmail" type="email" autocomplete="username" required><label for="cloudPassword">Password</label><input id="cloudPassword" type="password" autocomplete="current-password" required><button id="cloudLoginButton" type="submit" style="width:100%;margin-top:16px">Sign in</button></form>
+  <div id="authMessage" role="status"></div>
+ </div>
+</div>
+
 <header class="hero">
  <div class="hero-top"><div class="brandmark"><span class="mountain-mark">⌃</span><span>AR <i>/</i> HQ</span></div><span class="settings-mark">⚙</span></div>
  <div class="hero-copy"><div class="title">Adventure Race HQ</div><div class="sub">Train with purpose. Get out there.</div><div class="hero-rule"></div></div>
@@ -118,8 +129,8 @@ nav button.active:after{content:"";display:block;width:42px;height:3px;border-ra
  <div class="card"><h3>Training by discipline</h3><div id="disciplinebreakdown" class="empty">Log sessions to see your breakdown.</div></div>
 </section>
 <section id="more" class="tab">
- <h2>More</h2><div class="card"><h3>Weekly session target</h3><label>Sessions per week</label><input type="number" id="targetinput" min="1" max="20" value="4"><button onclick="saveTarget()">Save target</button></div>
- <div class="card"><h3>Your data</h3><p class="muted">Your training data is currently saved separately in each browser. Cloud accounts and syncing are the next upgrade; until then, export a backup before changing devices.</p><button onclick="exportData()">Export backup</button> <button class="secondary" onclick="document.getElementById('importfile').click()">Import backup</button><input id="importfile" type="file" accept="application/json" hidden><p><button class="danger" onclick="clearData()">Clear all data</button></p></div>
+ <h2>More <span id="cloudStatus">Cloud: connecting…</span></h2><div class="card"><h3>Weekly session target</h3><label>Sessions per week</label><input type="number" id="targetinput" min="1" max="20" value="4"><button onclick="saveTarget()">Save target</button></div>
+ <div class="card"><h3>Your data</h3><p class="muted">Your training data is saved on this device and synced to your private Firebase account when you are signed in. Export a backup periodically for an extra copy.</p><button onclick="exportData()">Export backup</button> <button class="secondary" onclick="document.getElementById('importfile').click()">Import backup</button><input id="importfile" type="file" accept="application/json" hidden><p><button class="danger" onclick="clearData()">Clear all data</button> <button class="secondary" onclick="window.arhqSignOut&&window.arhqSignOut()">Sign out</button></p></div>
  <div class="card"><h3>Install on iPhone</h3><p class="muted">Open this website in Safari, tap Share, then Add to Home Screen. Once installed, it can open like an app and work offline after the first load.</p></div>
 <div class="card"><h3>Adventure Race Programs</h3><p class="muted">Choose, manage or create your training program.</p><div id="activeProgramPanel"></div></div><div id="programsContent">
  <h2>Adventure Race Programs</h2>
@@ -140,5 +151,9 @@ nav button.active:after{content:"";display:block;width:42px;height:3px;border-ra
 <button data-tab="progress" onclick="showTab('progress')"><span>⌁</span>Progress</button>
 <button data-tab="more" onclick="showTab('more')"><span>☰</span>More</button>
 </nav>
-<script src="app.js?v=20261216-6"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="app.js?v=20261216-7"></script>
+<script src="firebase-sync.js?v=20261216-2"></script>
 </body></html>
