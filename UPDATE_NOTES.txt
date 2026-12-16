@@ -1,0 +1,11 @@
+ADVENTURE RACE HQ UPDATE — PROGRAM ENDING + HEART RATE
+
+Built from Firebase Sync Update v2. Keeps Firebase authentication, Firestore sync, program switching, week list view and existing app data structure.
+
+New: End Program asks whether to keep all remaining scheduled sessions, remove only incomplete sessions belonging to the active program, or cancel. Completed sessions and non-program sessions are preserved.
+
+New: Manual activity entry includes average and maximum heart rate plus time in Zones 1–5. Activity history displays heart-rate values and zone time/percentage breakdown.
+
+New: More > Garmin heart-rate zones lets you enter the bpm lower/upper boundaries shown in Garmin Connect. The settings are saved in the same synced app data. Values are intentionally blank until entered; no generic zone values are assumed.
+
+Install: Upload the extracted contents of this ZIP to the existing GitHub repository root, replacing the files when prompted, commit, wait for GitHub Actions to finish, then refresh the site on Mac and iPhone. Do not delete Firebase settings or change Firestore rules.
