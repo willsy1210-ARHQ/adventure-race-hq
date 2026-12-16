@@ -1,0 +1,12 @@
+Adventure Race HQ - Adventure Program Library Update
+
+This update replaces the generic built-in program templates with three progressive, multi-discipline adventure-racing plans:
+- Adventure Race Foundation (8 weeks, beginner)
+- Adventure Race Development (12 weeks, intermediate)
+- Adventure Race Performance (16 weeks, advanced)
+
+The plans use purposeful easy running and gradual progression, with regular lighter recovery weeks. They rotate cycling, mountain biking, swimming, paddling, hiking and orienteering practice where appropriate, and include strength, mobility, navigation, teamwork and equipment/route awareness.
+
+All built-in plans contain four planned sessions per week. Session duration increases gradually across training blocks and reduces during recovery weeks. Sessions are intended to be adjusted to the participant's experience, wellbeing, environment and appropriate adult/qualified coaching supervision. The advanced plan is a skills-development template, not a prescription for extreme endurance events.
+
+Existing app data remains under the existing localStorage key: arhq_v1. This update does not intentionally clear saved activities, races, plans or programs.
