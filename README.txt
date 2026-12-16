@@ -1,27 +1,15 @@
-ADVENTURE RACE HQ — iPhone PWA
+ADVENTURE RACE HQ — DASHBOARD & PROGRAMS UPDATE
 
-Files:
-- index.html, app.js: app
-- manifest.webmanifest: install metadata
-- sw.js: offline cache
-- icons/: home-screen icons
+This update refreshes the dashboard, adds a countdown to the next race, simplifies the Week Schedule view, and adds three built-in adventure race programs plus a custom program builder.
 
-To install on iPhone:
-1. Host the contents of this folder at an HTTPS address.
-2. Open that address in Safari on your iPhone.
-3. Tap Share -> Add to Home Screen -> Add.
+INSTALL / UPDATE
+1. In the current Adventure Race HQ GitHub repository, keep the existing repository contents.
+2. Upload the contents of this ZIP's adventure-race-hq folder to the repository root (index.html, app.js, sw.js, icons, and supporting files).
+3. Choose to replace the existing files when GitHub asks, then commit the changes.
+4. Wait for the GitHub Pages deployment to finish successfully.
+5. Refresh the site on your computer and iPhone. If the old version remains, close the Safari tab and reopen the site.
 
-Data is stored locally in the browser on that device. Use More -> Export backup regularly.
-No login, analytics, or external data service is included.
+IMPORTANT DATA NOTE
+Training data is stored in the browser's local storage under the existing key arhq_v1. This update keeps that key and does not intentionally clear existing activities, races, or scheduled sessions. Data is still stored separately on each device; there is no cloud sync yet.
 
-For deployment, upload the contents (not the parent folder) to a static host that supports HTTPS.
-
-
-GARMIN ACTIVITY IMPORT (v1)
-- In Garmin Connect, open a completed activity and use the activity menu to choose Export Original (FIT).
-- On iPhone, save/share the FIT file into Files, then open Adventure Race HQ > Training > Import Garmin workout and choose the file.
-- On Mac, download the FIT file and choose it from Finder in the same import panel.
-- FIT, TCX and GPX files are supported. The importer reads available sport, date, duration, distance, elevation and heart-rate data.
-- Check the preview, confirm the sport, optionally match a planned session, then save.
-- Duplicate detection prevents importing the same activity details twice. Keep exporting a backup before major app updates.
-- This first version is file-based; automatic Garmin Connect syncing is not included.
+Before installing any major update, open More → Your data → Export backup and save a copy somewhere safe.
