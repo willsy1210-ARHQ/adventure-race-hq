@@ -1,26 +1,21 @@
-ADVENTURE RACE HQ - FOUNDATION PROGRAM UPDATE
+Adventure Race HQ — Active Program & Calendar View Update
 
-This patch simplifies the 8-week Adventure Race Foundation plan.
+What's new
+- When loading a new program while another is active, choose:
+  1. Replace old program sessions (recommended)
+  2. Keep old sessions and add the new program
+  3. Cancel
+- Replace removes only incomplete planned sessions belonging to the previous active program.
+- Completed program sessions, logged workout history, manually added sessions and race events are preserved.
+- Program sessions now carry a program ID so future replacements can identify them reliably.
+- Week Schedule now has Daily view (the existing seven-day selector and selected-day detail) and List view (all seven days stacked vertically).
+- The selected view is saved on that device.
 
-Weekly structure:
-Monday - easy run / run-walk
-Tuesday - basic full-body gym
-Wednesday - rest
-Thursday - easy cycling
-Friday - rest
-Saturday - introductory paddling
-Sunday - easy hiking and basic navigation
+Install
+1. In the app, go to More > Your data > Export backup before updating.
+2. Extract this ZIP on your Mac.
+3. Upload the contents of the adventure-race-hq folder to the root of your existing GitHub repository (do not upload the ZIP itself).
+4. Commit the changes and wait for the GitHub Pages deployment to finish.
+5. Refresh/reopen the app. Your existing local data remains under the same localStorage key (arhq_v1).
 
-Swimming and mountain biking are intentionally left for the Development program.
-
-The Development and Performance programs remain as previously designed.
-The existing localStorage key is unchanged.
-
-Install:
-1. Export your app data from More before updating.
-2. Extract this ZIP.
-3. Upload the contents of the adventure-race-hq folder to the existing GitHub repository root.
-4. Replace files when prompted and commit.
-5. Wait for the GitHub Actions check to finish, then refresh the app.
-
-This patch has had its JavaScript syntax checked, but has not been tested against live iPhone data.
+Note: This patch has passed JavaScript syntax and ZIP integrity checks. It has not been live-tested on your iPhone. Data remains local to each browser/device; this does not add cloud sync.
